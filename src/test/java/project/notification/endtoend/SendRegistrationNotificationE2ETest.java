@@ -3,8 +3,6 @@ package project.notification.endtoend;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.project.event_managment.events.UserRegisteredEvent;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,22 +49,5 @@ public class SendRegistrationNotificationE2ETest {
         assertEquals(1, all.size());
         assertEquals("user-123", all.get(0).getUserId());
         assertEquals("REGISTRATION_EMAIL_SENT", all.get(0).getMessage());
-    }
-
-    @Test
-    void testExecuteRegistrationNotification_SavesToRealDatabase() {
-        // Arrange
-        UserRegisteredEvent event = new UserRegisteredEvent(
-                "user-123",
-                "john.doe@example.com",
-                "John Doe"
-        );
-        // Act
-        useCase.execute(event);
-//
-        // Assert
-        List<Notification> notifications = notificationRepository.findAll();
-        assertEquals(1, notifications.size());
-        assertEquals("user-123", notifications.get(0).getUserId());
     }
 }
