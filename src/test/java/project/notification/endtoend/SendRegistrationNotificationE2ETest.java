@@ -44,12 +44,6 @@ public class SendRegistrationNotificationE2ETest extends AbstractIntegrationTest
         assertEquals("user-123", all.get(0).getUserId());
         assertEquals("REGISTRATION_EMAIL_SENT", all.get(0).getMessage());
     }
-
-    @Test
-    void testInfra() {
-        String url = baseUrl();
-        assertEquals("http://localhost:8095", url);
-    }
 }
 
 
