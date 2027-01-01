@@ -2,6 +2,7 @@ services:
   postgres:
     image: postgres:15
     container_name: notification-postgres
+    command: [ "postgres", "-p", "5438" ]
     environment:
       POSTGRES_DB: notification_db
       POSTGRES_USER: postgres
@@ -11,16 +12,13 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U postgres -d notification_db" ]
+      test: [ "CMD-SHELL", "pg_isready -h localhost -p 5438 -U postgres -d notification_db" ]
       interval: 5s
       timeout: 5s
       retries: 10
-    networks:
-      - default
 
-  app:
+  notification:
     build: .
-    image: notification:local
     container_name: notification
     ports:
       - "8095:8095"
@@ -28,5 +26,10 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5438/notification_db
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_MAIL_HOST: localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
