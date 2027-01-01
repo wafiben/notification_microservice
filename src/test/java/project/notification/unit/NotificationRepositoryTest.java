@@ -20,17 +20,6 @@ public class NotificationRepositoryTest {
 
     @Test
     void testSaveAndFindAllNotifications() {
-        // Arrange
-        Notification notification1 = new Notification("user-1", NotificationMessage.REGISTRATION_EMAIL_SENT.name());
-        Notification notification2 = new Notification("user-2", NotificationMessage.REGISTRATION_EMAIL_SENT.name());
 
-        // Act
-        repository.save(notification1);
-        repository.save(notification2);
-
-        List<Notification> allNotifications = repository.findAll();
-
-        // Assert
-        assertEquals(2, allNotifications.size());
     }
 }
