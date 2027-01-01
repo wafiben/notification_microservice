@@ -1,13 +1,11 @@
 package project.notification.consumers;
 
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
-import org.springframework.stereotype.Service;
-import project.notification.usecases.registrationnotificationusecase.SendRegistrationNotificationUseCase;
 
-@Service
-public class UserRegisteredEventConsumer {
+import org.springframework.stereotype.Component;
 
-//    private final SendRegistrationNotificationUseCase useCase;
+@Component
+public class ProductCreatedConsumer {
+    //    private final SendRegistrationNotificationUseCase useCase;
 //
 //    public UserRegisteredEventConsumer(SendRegistrationNotificationUseCase useCase) {
 //        this.useCase = useCase;
