@@ -1,65 +1,36 @@
+
 package project.notification.config;
 
-
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.servers.Server;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-import java.beans.BeanProperty;
-import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 public class SwaggerConfig {
 
+    private static final String TITLE = "Notification Service";
+    private static final String DESCRIPTION = "Notification Microservice";
+
+    @Value("${APP_URL:http://localhost:8085}")
+    private String appUrl;
+
     @Bean
-    public OpenAPI apiGatewayOpenAPI() {
+    public OpenAPI notificationOpenAPI() {
+
         return new OpenAPI()
-                .info(new ProcessHandle.Info() {
-                    public BeanProperty title(String s) {
-                        return null;
-                    }
-
-                    @Override
-                    public Optional<String> command() {
-                        return Optional.empty();
-                    }
-
-                    @Override
-                    public Optional<String> commandLine() {
-                        return Optional.empty();
-                    }
-
-                    @Override
-                    public Optional<String[]> arguments() {
-                        return Optional.empty();
-                    }
-
-                    @Override
-                    public Optional<Instant> startInstant() {
-                        return Optional.empty();
-                    }
-
-                    @Override
-                    public Optional<Duration> totalCpuDuration() {
-                        return Optional.empty();
-                    }
-
-                    @Override
-                    public Optional<String> user() {
-                        return Optional.empty();
-                    }
-                }
-                        .title("notification  Service")
-                        .description("Microservice notification")
+                .info(new Info()
+                        .title(TITLE)
+                        .description(DESCRIPTION)
                         .version("1.0.0"))
                 .servers(List.of(
                         new Server()
-                                .url("http://localhost:8085")
+                                .url(appUrl)
                                 .description("Development Server")
                 ));
     }
