@@ -33,12 +33,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      # 4️⃣ Build and install event_managment
-      - name: Build and install event_managment
-        run: |
-          cd event_managment
-          mvn clean install -DskipTests
-
       # 5️⃣ Build the main project (runnerz)
       - name: Build runnerz
         run: mvn clean install
