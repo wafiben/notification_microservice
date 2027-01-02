@@ -18,7 +18,7 @@ public class NotificationRepositoryImpl implements NotificationRepository {
 
     public Notification save(Notification notification) {
         NotificationObj notificationObj = new NotificationObj(
-                notification.getUserId(),
+                notification.id(),
                 notification.getMessage()
         );
 
@@ -26,7 +26,7 @@ public class NotificationRepositoryImpl implements NotificationRepository {
         NotificationObj savedObj = jpaRepository.save(notificationObj);
 
         return new Notification(
-                savedObj.getUserId(),
+                savedObj.getId().toString(),
                 savedObj.getMessage()
         );
     }
@@ -36,9 +36,13 @@ public class NotificationRepositoryImpl implements NotificationRepository {
 
         return notificationObjs.stream()
                 .map(obj -> new Notification(
-                        obj.getUserId(),
+                        obj.getId().toString(),
                         obj.getMessage()
                 ))
                 .collect(Collectors.toList());
+    }
+
+    public void deleteAll() {
+        jpaRepository.deleteAll();
     }
 }

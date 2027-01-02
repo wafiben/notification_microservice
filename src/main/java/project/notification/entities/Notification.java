@@ -1,16 +1,16 @@
 package project.notification.entities;
 
 public class Notification {
-    private final String userId;
+    private final String id;
     private final String message;
 
-    public Notification(String userId, String message) {
-        this.userId = userId;
+    public Notification(String id, String message) {
+        this.id = id;
         this.message = message;
     }
 
-    public String getUserId() {
-        return userId;
+    public String id() {
+        return id;
     }
 
     public String getMessage() {

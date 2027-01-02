@@ -17,4 +17,9 @@ public class InMemoryNotificationRepository implements NotificationRepository {
     public List<Notification> findAll() {
         return new ArrayList<>(notifications);
     }
+
+    @Override
+    public void deleteAll() {
+        notifications.clear();
+    }
 }

@@ -11,17 +11,14 @@ public class NotificationObj {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private String userId;
-
     @Column(name = "message", nullable = false)
     private String message;
 
     public NotificationObj() {
     }
 
-    public NotificationObj(String userId, String message) {
-        this.userId = userId;
+    public NotificationObj(String id, String message) {
+        this.id = getId();
         this.message = message;
     }
 
@@ -31,14 +28,6 @@ public class NotificationObj {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getUserId() {
-        return userId;
-    }
-
-    public void setUserId(String userId) {
-        this.userId = userId;
     }
 
     public String getMessage() {
