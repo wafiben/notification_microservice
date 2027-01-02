@@ -3,9 +3,9 @@ package project.notification.unit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import project.notification.entities.Notification;
+import project.notification.entities.errors.NotificationNotFound;
 import project.notification.interfaces.NotificationRepository;
 import project.notification.repository.notification.InMemoryNotificationRepository;
-import project.notification.usecases.exceptions.NotificationNotFoundException;
 import project.notification.usecases.notification.GetNotificationHistoryUseCase;
 
 import java.util.UUID;
@@ -41,7 +41,7 @@ public class NotificationUnitTest {
 
     @Test
     void shouldThowErrorWhenNotificationsEmpty() {
-        assertThrows(NotificationNotFoundException.class,
+        assertThrows(NotificationNotFound.class,
                 () -> getNotificationHistoryUseCase.getNotifications());
 
     }
