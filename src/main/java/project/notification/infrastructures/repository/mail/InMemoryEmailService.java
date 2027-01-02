@@ -1,4 +1,4 @@
-package project.notification.repository.mail;
+package project.notification.infrastructures.repository.mail;
 
 import project.notification.entities.SentEmail;
 import project.notification.interfaces.EmailService;
