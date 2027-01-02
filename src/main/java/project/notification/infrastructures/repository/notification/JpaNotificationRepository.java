@@ -1,4 +1,4 @@
-package project.notification.repository.notification;
+package project.notification.infrastructures.repository.notification;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

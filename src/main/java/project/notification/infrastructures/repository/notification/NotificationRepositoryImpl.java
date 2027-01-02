@@ -1,4 +1,4 @@
-package project.notification.repository.notification;
+package project.notification.infrastructures.repository.notification;
 
 import org.springframework.stereotype.Repository;
 import project.notification.entities.Notification;
@@ -16,7 +16,7 @@ public class NotificationRepositoryImpl implements NotificationRepository {
         this.jpaRepository = jpaRepository;
     }
 
-    public Notification save(Notification notification) {
+    public void save(Notification notification) {
         NotificationObj notificationObj = new NotificationObj(
                 notification.id(),
                 notification.getMessage()
@@ -24,11 +24,6 @@ public class NotificationRepositoryImpl implements NotificationRepository {
 
         // Save to database
         NotificationObj savedObj = jpaRepository.save(notificationObj);
-
-        return new Notification(
-                savedObj.getId().toString(),
-                savedObj.getMessage()
-        );
     }
 
     public List<Notification> findAll() {
