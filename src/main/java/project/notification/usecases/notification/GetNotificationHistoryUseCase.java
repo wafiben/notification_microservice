@@ -2,8 +2,8 @@ package project.notification.usecases.notification;
 
 import org.springframework.stereotype.Component;
 import project.notification.entities.Notification;
+import project.notification.entities.errors.NotificationNotFound;
 import project.notification.interfaces.NotificationRepository;
-import project.notification.usecases.exceptions.NotificationNotFoundException;
 
 import java.util.List;
 
@@ -21,7 +21,7 @@ public class GetNotificationHistoryUseCase {
         var notifications = notificationRepository.findAll();
 
         if (notifications.isEmpty()) {
-            throw new NotificationNotFoundException();
+            throw new NotificationNotFound();
         }
 
         return notifications;
