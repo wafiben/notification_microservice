@@ -9,9 +9,8 @@ import java.util.List;
 public class InMemoryNotificationRepository implements NotificationRepository {
     private final List<Notification> notifications = new ArrayList<>();
 
-    public Notification save(Notification notification) {
+    public void save(Notification notification) {
         notifications.add(notification);
-        return notification;
     }
 
     public List<Notification> findAll() {
